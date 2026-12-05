@@ -1,0 +1,22 @@
+{
+  "version": "2.4.0",
+  "program": "fern",
+  "commands": [
+    {
+      "path": [],
+      "file": "root-help.txt"
+    },
+    {
+      "path": [
+        "render"
+      ],
+      "file": "render-help.txt"
+    },
+    {
+      "path": [
+        "list"
+      ],
+      "file": "list-help.txt"
+    }
+  ]
+}

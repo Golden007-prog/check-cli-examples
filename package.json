@@ -1,0 +1,9 @@
+{
+  "name": "check-cli-examples",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A release-aware, offline audit of CLI examples against saved subcommand help.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}

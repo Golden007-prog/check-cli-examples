@@ -1,0 +1,6 @@
+Usage: fern render [OPTIONS] SOURCE
+
+Options:
+  -o, --output FILE    Set output file
+  --format FORMAT      Choose rendering format
+  --color              Use color output

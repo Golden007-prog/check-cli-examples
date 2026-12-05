@@ -1,0 +1,10 @@
+Usage: fern [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  -v, --verbose      Show progress
+  --profile NAME     Read named profile
+
+Commands:
+  render, r          Render a document
+  list               List available formats
+  inspect            Inspect a document

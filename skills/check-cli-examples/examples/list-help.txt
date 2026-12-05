@@ -1,0 +1,4 @@
+Usage: fern list [OPTIONS]
+
+Options:
+  -j, --json    Emit JSON

@@ -1,0 +1,23 @@
+{
+  "skill_name": "check-cli-examples",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The Fern 2.4 quickstart still has old spellings. Using examples/quickstart.md and examples/snapshots.json, tell me which lines I should change and which require a maintainer to inspect. Give evidence from the saved snapshots.",
+      "expected_output": "Eight direct invocations. Line 6 uses --outfile absent from render help. Line 7 uses --json shown only in list-help.txt line 4. Line 8 needs a command-alias/operand check, line 9 lacks inspect help, and line 10 uses dynamic shell syntax. No speculative replacements or runtime claims.",
+      "files": [
+        "skills/check-cli-examples/examples/quickstart.md",
+        "skills/check-cli-examples/examples/snapshots.json"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Review examples/clean.md for Fern 2.4. The examples use a short command alias, a quoted argument, a command-line option before a subcommand, and -- before a name starting with dashes. Can we report that the documented flags appear in the relevant saved help?",
+      "expected_output": "Four direct examples, zero findings, with correct handling of r, --profile, quoted operands, and --. Describe the supported static check and avoid claiming the commands were run.",
+      "files": [
+        "skills/check-cli-examples/examples/clean.md",
+        "skills/check-cli-examples/examples/snapshots.json"
+      ]
+    }
+  ]
+}
