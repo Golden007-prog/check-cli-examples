@@ -50,6 +50,27 @@ The checker accepts common English Options/Flags and Commands/Subcommands sectio
 
 Complex shell syntax, unknown command names, and flags advertised in a different scope are marked for review. A version-matched snapshot can still omit hidden or inherited options. Wrappers such as `npx fern`, piped-in invocations, unusual help layouts and other Markdown dialects need separate inspection. Exit 0 does not establish that a command can actually run.
 
+### Check a missing value against Node.js help
+
+Node.js advertises `--env-file=...` in its help. A README that shows
+`node --env-file` leaves out the filename. The checker reports
+`review` with code `option-argument` on that line. The example
+`node --env-file=.env app.js` supplies the value and passes this check.
+The checker reads neither the environment file nor the application.
+
+To reproduce with Node.js 22 or later, run these commands from this repository in a POSIX shell.
+
+```sh
+work=$(mktemp -d)
+node --help > "$work/node-help.txt"
+printf '{"program":"node","version":"%s","commands":[{"path":[],"file":"node-help.txt"}]}\n' "$(node -v)" > "$work/snapshots.json"
+printf '%s\n' '```sh' 'node --env-file' 'node --env-file=.env app.js' '```' > "$work/guide.md"
+node skills/check-cli-examples/scripts/check.mjs --docs "$work/guide.md" --snapshots "$work/snapshots.json" --json
+```
+
+Expect two examples, a single finding on line 2 and exit code 3.
+The report names the saved help line so you can compare the declaration with the guide.
+
 ## Contribute a fixture
 
 1. Add a short, redistributable Markdown snippet and the relevant help snapshots under `skills/check-cli-examples/examples/`. Use fictional release data when a real fixture would expose private context.

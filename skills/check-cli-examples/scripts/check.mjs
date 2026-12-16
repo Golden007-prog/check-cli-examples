@@ -26,7 +26,9 @@ export function parseHelp(help) {
     if (section !== 'flags' || !/^-/.test(label)) continue;
     if (/--\[[^\]]+\]/.test(label)) partialOptions = true;
     const matches = Array.from(label.matchAll(/(?:^|[ ,|/])(--[a-zA-Z0-9][\w-]*|-[a-zA-Z0-9])(?=$|[ ,|/=<[])/g));
-    const takesValue = /(?:\s|=)(?:<[^>]+>|[A-Z][\w.-]*)(?:\s|$)/.test(label);
+    // Node uses --flag=... for required values and --flag[=...] for optional ones.
+    const takesValue = /(?:\s|=)(?:<[^>]+>|[A-Z][\w.-]*)(?:\s|$)/.test(label) ||
+      /=\.{3}(?=$|[ ,|/])/.test(label);
     const optionalValue = /\[.+\]/.test(label);
     for (const match of matches) flags.set(match[1], { line: index + 1, takesValue, optionalValue });
   }
